@@ -1,0 +1,130 @@
+.abbProGalleryModal {
+	max-width: 960px;
+}
+
+.abbProGallery {
+	&__intro {
+		margin: 0 0 16px;
+		color: #50575e;
+	}
+
+	&__tabs {
+		display: flex;
+		gap: 8px;
+		margin-bottom: 18px;
+	}
+
+	&__grid {
+		display: grid;
+		gap: 16px;
+		margin: 0;
+		padding: 0;
+		list-style: none;
+
+		&.is-themes {
+			grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+		}
+
+		&.is-blocks {
+			grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+		}
+	}
+
+	&__card {
+		margin: 0;
+	}
+
+	&__link {
+		display: flex;
+		flex-direction: column;
+		gap: 8px;
+		height: 100%;
+		padding: 12px;
+		border: 1px solid #e0e0e0;
+		border-radius: 8px;
+		background: #fff;
+		color: inherit;
+		text-decoration: none;
+		transition: border-color 0.15s ease, box-shadow 0.15s ease;
+
+		&:hover,
+		&:focus {
+			border-color: #7047eb;
+			box-shadow: 0 4px 14px rgba(112, 71, 235, 0.15);
+			color: inherit;
+		}
+	}
+
+	&__media {
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		min-height: 90px;
+		padding: 8px;
+		border-radius: 6px;
+		background: #f6f7f7;
+
+		img {
+			display: block;
+			max-width: 100%;
+			max-height: 200px;
+			height: auto;
+			object-fit: contain;
+		}
+	}
+
+	&__grid.is-blocks &__media {
+		min-height: 160px;
+	}
+
+	&__meta {
+		display: flex;
+		align-items: center;
+		gap: 8px;
+
+		strong {
+			font-size: 14px;
+		}
+	}
+
+	&__badge {
+		padding: 1px 7px;
+		border-radius: 9px;
+		background: #7047eb;
+		color: #fff;
+		font-size: 10px;
+		font-weight: 700;
+		line-height: 16px;
+		text-transform: uppercase;
+	}
+
+	&__hook {
+		color: #50575e;
+		font-size: 12px;
+	}
+
+	&__demo {
+		margin-top: auto;
+		color: #7047eb;
+		font-size: 12px;
+		font-weight: 600;
+	}
+
+	&__footer {
+		display: flex;
+		gap: 8px;
+		margin-top: 20px;
+		padding-top: 16px;
+		border-top: 1px solid #e0e0e0;
+	}
+}
+
+// Pages that don't load the wp-components stylesheet (the dashboard) still get usable tabs.
+.abbProGallery__tabs .components-button {
+	height: auto;
+	padding: 8px 14px;
+	border-radius: 4px;
+	font-size: 13px;
+	line-height: 1.4;
+	cursor: pointer;
+}

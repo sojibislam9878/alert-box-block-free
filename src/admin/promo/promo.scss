@@ -1,0 +1,615 @@
+/**
+ * "More in Alert Box Pro" document-sidebar panel (shortcode editor).
+ * The mini previews are pure CSS loops — no images to load.
+ */
+
+$violet: #7c3aed;
+$indigo: #4f46e5;
+$cyan: #22d3ee;
+$pink: #f472b6;
+
+.abbPromoPanel .components-panel__body-title .components-button {
+	font-weight: 600;
+}
+
+.abbPromo {
+	position: relative;
+	overflow: hidden;
+	isolation: isolate;
+	margin: 4px -4px 4px;
+	padding: 16px 14px 14px;
+	border-radius: 14px;
+	color: #e9e7ff;
+	background:
+		radial-gradient(120% 70% at 100% 0%, rgba(124, 58, 237, 0.55) 0%, transparent 60%),
+		radial-gradient(90% 60% at 0% 100%, rgba(34, 211, 238, 0.28) 0%, transparent 60%),
+		linear-gradient(160deg, #1b1446 0%, #0d0b24 100%);
+	box-shadow: 0 10px 30px -12px rgba(76, 29, 149, 0.7), inset 0 0 0 1px rgba(167, 139, 250, 0.25);
+
+	*,
+	*::before,
+	*::after {
+		box-sizing: border-box;
+	}
+}
+
+// Slow-drifting light behind everything.
+.abbPromo__glow {
+	position: absolute;
+	inset: -40% -30% auto auto;
+	z-index: -1;
+	width: 220px;
+	height: 220px;
+	border-radius: 50%;
+	background: radial-gradient(circle, rgba(244, 114, 182, 0.35), transparent 65%);
+	animation: abbPromoGlow 9s ease-in-out infinite alternate;
+}
+
+@keyframes abbPromoGlow {
+	to {
+		transform: translate(-90px, 120px) scale(1.25);
+	}
+}
+
+.abbPromo__top {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 8px;
+}
+
+.abbPromo__badge {
+	position: relative;
+	overflow: hidden;
+	padding: 3px 9px;
+	border-radius: 999px;
+	font-size: 10px;
+	font-weight: 800;
+	letter-spacing: 0.14em;
+	color: #1b1446;
+	background: linear-gradient(90deg, #fde68a, #fbbf24);
+
+
+	// Shimmer sweep.
+	&::after {
+		content: "";
+		position: absolute;
+		inset: 0;
+		background: linear-gradient(100deg, transparent 30%, rgba(255, 255, 255, 0.85) 50%, transparent 70%);
+		transform: translateX(-120%);
+		animation: abbPromoShine 3.2s ease-in-out infinite;
+	}
+}
+
+@keyframes abbPromoShine {
+	60%,
+	100% {
+		transform: translateX(120%);
+	}
+}
+
+.abbPromo__count {
+	font-size: 11px;
+	font-weight: 600;
+	color: rgba(233, 231, 255, 0.7);
+}
+
+.abbPromo__title {
+	margin: 10px 0 12px;
+	font-size: 19px;
+	font-weight: 800;
+	line-height: 1.2;
+	letter-spacing: -0.01em;
+	color: #fff;
+
+	span {
+		background: linear-gradient(90deg, #c4b5fd, $cyan, $pink);
+		background-size: 200% auto;
+		-webkit-background-clip: text;
+		background-clip: text;
+		color: transparent;
+		animation: abbPromoHue 4s linear infinite;
+	}
+}
+
+@keyframes abbPromoHue {
+	to {
+		background-position: 200% center;
+	}
+}
+
+/* ---------- Block cards ---------- */
+.abbPromo__cards {
+	display: flex;
+	flex-direction: column;
+	gap: 10px;
+	margin: 0 0 14px;
+	padding: 0;
+	list-style: none;
+}
+
+.abbPromo__card {
+	margin: 0;
+	padding: 7px;
+	border-radius: 12px;
+	background: rgba(255, 255, 255, 0.04);
+	box-shadow: inset 0 0 0 1px rgba(167, 139, 250, 0.2);
+	animation: abbPromoIn 0.6s calc(var(--n, 0) * 0.08s) cubic-bezier(0.16, 1, 0.3, 1) both;
+	transition: transform 0.25s ease, box-shadow 0.25s ease;
+
+	&:hover {
+		transform: translateY(-2px);
+		box-shadow: inset 0 0 0 1px rgba(167, 139, 250, 0.55), 0 12px 22px -14px rgba(124, 58, 237, 0.9);
+	}
+}
+
+.abbPromo__cardText {
+	display: flex;
+	flex-direction: column;
+	gap: 3px;
+	padding: 8px 3px 2px;
+
+	strong {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		gap: 6px;
+		font-size: 13px;
+		color: #fff;
+	}
+
+	> span {
+		font-size: 11.5px;
+		line-height: 1.45;
+		color: rgba(233, 231, 255, 0.72);
+	}
+}
+
+.abbPromo__tag {
+	flex: none;
+	padding: 2px 7px;
+	border-radius: 999px;
+	font-size: 9.5px;
+	font-weight: 800;
+	letter-spacing: 0.06em;
+	text-transform: uppercase;
+	color: #1b1446;
+	background: linear-gradient(90deg, #fde68a, #fbbf24);
+
+}
+
+.abbPromo__preview {
+	position: relative;
+	display: grid;
+	place-items: center;
+	height: 104px;
+	overflow: hidden;
+	border-radius: 8px;
+	background: rgba(255, 255, 255, 0.04);
+	box-shadow: inset 0 0 0 1px rgba(167, 139, 250, 0.18);
+	perspective: 520px;
+}
+
+@keyframes abbPromoIn {
+	from {
+		opacity: 0;
+		transform: translateY(8px);
+	}
+}
+
+// Pro Themes: alert strips cycling through theme colors.
+.abbPromo__themes {
+	display: flex;
+	flex-direction: column;
+	gap: 7px;
+	width: 170px;
+
+	i {
+		position: relative;
+		display: block;
+		height: 22px;
+		padding-left: 26px;
+		border-radius: 6px;
+		background: rgba(255, 255, 255, 0.07);
+		box-shadow: inset 3px 0 0 var(--c), inset 0 0 0 1px rgba(167, 139, 250, 0.25);
+		animation: abbPromoTheme 6s ease-in-out infinite;
+
+		// Icon dot + text line.
+		&::before,
+		&::after {
+			content: "";
+			position: absolute;
+			top: 50%;
+			transform: translateY(-50%);
+		}
+
+		&::before {
+			left: 9px;
+			width: 9px;
+			height: 9px;
+			border-radius: 50%;
+			background: var(--c);
+		}
+
+		&::after {
+			left: 26px;
+			right: 14px;
+			height: 4px;
+			border-radius: 2px;
+			background: rgba(255, 255, 255, 0.45);
+		}
+
+		&.is-a { --c: #22c55e; }
+		&.is-b { --c: #f59e0b; animation-delay: -2s; }
+		&.is-c { --c: #ef4444; animation-delay: -4s; }
+	}
+}
+
+@keyframes abbPromoTheme {
+	0%,
+	100% { transform: translateX(0); }
+	33% { --c: #38bdf8; transform: translateX(4px); }
+	66% { --c: #a78bfa; transform: translateX(-4px); }
+}
+
+// Announcement Bar: a gradient strip pinned above page lines.
+.abbPromo__bar {
+	position: absolute;
+	inset: 0;
+	display: flex;
+	flex-direction: column;
+	gap: 8px;
+	padding: 0 18px 14px;
+
+	> i {
+		display: block;
+		height: 6px;
+		border-radius: 3px;
+		background: rgba(255, 255, 255, 0.18);
+
+		&:nth-of-type(2) { width: 80%; }
+		&:nth-of-type(3) { width: 60%; }
+	}
+}
+
+.abbPromo__barStrip {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	gap: 10px;
+	height: 30px;
+	margin: 0 -18px 8px;
+	background: linear-gradient(90deg, $violet, $pink, $cyan, $violet);
+	background-size: 300% 100%;
+	animation: abbPromoHue 5s linear infinite, abbPromoDrop 3.6s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+
+	em {
+		width: 70px;
+		height: 6px;
+		border-radius: 3px;
+		background: rgba(255, 255, 255, 0.85);
+	}
+
+	b {
+		padding: 2px 9px;
+		border-radius: 999px;
+		font-size: 9.5px;
+		color: #1b1446;
+		background: #fff;
+	}
+}
+
+@keyframes abbPromoDrop {
+	0% { transform: translateY(-100%); }
+	15%,
+	85% { transform: none; }
+	100% { transform: translateY(-100%); }
+}
+
+// Countdown Alert: digit tiles ticking.
+.abbPromo__countdown {
+	display: flex;
+	gap: 7px;
+
+	i {
+		display: grid;
+		place-items: center;
+		width: 36px;
+		height: 44px;
+		border-radius: 7px;
+		font-style: normal;
+		font-size: 17px;
+		font-weight: 800;
+		font-variant-numeric: tabular-nums;
+		color: #fff;
+		background:
+			linear-gradient(180deg, rgba(255, 255, 255, 0.14) 50%, transparent 50%),
+			linear-gradient(160deg, #6d5bf5, #312e81);
+		box-shadow: 0 10px 18px -10px rgba(0, 0, 0, 0.8), inset 0 0 0 1px rgba(196, 181, 253, 0.45);
+
+		&:last-child {
+			animation: abbPromoTick 1s steps(1) infinite;
+		}
+	}
+}
+
+@keyframes abbPromoTick {
+	50% { transform: scale(0.94); background-color: transparent; filter: brightness(1.3); }
+}
+
+// Popup Alert: a coupon card zooming in over a dim page.
+.abbPromo__popup {
+	position: absolute;
+	inset: 0;
+	display: grid;
+	place-items: center;
+	background: rgba(13, 11, 36, 0.55);
+}
+
+.abbPromo__popupCard {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	gap: 5px;
+	padding: 10px 18px;
+	border-radius: 10px;
+	background: #fff;
+	box-shadow: 0 16px 30px -12px rgba(0, 0, 0, 0.9);
+	animation: abbPromoZoom 3.4s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+
+	span {
+		font-size: 16px;
+		font-weight: 900;
+		color: $violet;
+	}
+
+	em {
+		display: block;
+		width: 80px;
+		height: 5px;
+		border-radius: 3px;
+		background: #d4d4f5;
+
+		& + em { width: 56px; }
+	}
+
+	b {
+		margin-top: 3px;
+		padding: 2px 8px;
+		border: 1px dashed $violet;
+		border-radius: 4px;
+		font-family: monospace;
+		font-size: 10px;
+		color: $indigo;
+	}
+}
+
+@keyframes abbPromoZoom {
+	0% { opacity: 0; transform: scale(0.7); }
+	12%,
+	88% { opacity: 1; transform: none; }
+	100% { opacity: 0; transform: scale(0.9); }
+}
+
+// Toast Notifications: two toasts popping up in a corner.
+.abbPromo__toast {
+	position: absolute;
+	inset: auto 12px 12px auto;
+	display: flex;
+	flex-direction: column;
+	align-items: flex-end;
+	gap: 6px;
+
+	i {
+		display: flex;
+		align-items: center;
+		gap: 7px;
+		width: 128px;
+		padding: 6px 8px;
+		border-radius: 9px;
+		background: #fff;
+		box-shadow: 0 10px 18px -10px rgba(0, 0, 0, 0.8);
+		animation: abbPromoToast 4s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+
+		&:last-child { animation-delay: 0.5s; }
+	}
+
+	span {
+		flex: none;
+		width: 18px;
+		height: 18px;
+		border-radius: 50%;
+		background: linear-gradient(135deg, $pink, $violet);
+	}
+
+	em {
+		flex: 1;
+		height: 5px;
+		border-radius: 3px;
+		background: #c7c7e8;
+	}
+}
+
+@keyframes abbPromoToast {
+	0% { opacity: 0; transform: translateX(30px); }
+	15%,
+	80% { opacity: 1; transform: none; }
+	100% { opacity: 0; transform: translateY(6px); }
+}
+
+// News Ticker: a live label with headlines scrolling past.
+.abbPromo__ticker {
+	display: flex;
+	align-items: center;
+	width: 180px;
+	height: 30px;
+	overflow: hidden;
+	border-radius: 6px;
+	background: #fff;
+
+	b {
+		flex: none;
+		align-self: stretch;
+		display: grid;
+		place-items: center;
+		padding: 0 9px;
+		font-size: 9.5px;
+		letter-spacing: 0.08em;
+		color: #fff;
+		background: #dc2626;
+	}
+}
+
+.abbPromo__tickerTrack {
+	display: flex;
+	gap: 14px;
+	padding-left: 12px;
+	animation: abbPromoMarquee 6s linear infinite;
+
+	em {
+		flex: none;
+		width: 46px;
+		height: 5px;
+		border-radius: 3px;
+		background: #c7c7e8;
+	}
+}
+
+@keyframes abbPromoMarquee {
+	to { transform: translateX(-120px); }
+}
+
+/* ---------- CTA buttons ---------- */
+.abbPromo__buy {
+	position: relative;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	gap: 8px;
+	overflow: hidden;
+	padding: 12px 14px;
+	border-radius: 11px;
+	font-size: 14px;
+	font-weight: 800;
+	color: #1b1446 !important;
+	text-decoration: none;
+	background: linear-gradient(90deg, #fde68a, #fbbf24 50%, #f59e0b);
+	box-shadow: 0 8px 22px -8px rgba(251, 191, 36, 0.85);
+	animation: abbPromoPulse 2.4s ease-in-out infinite;
+	transition: transform 0.2s ease, box-shadow 0.2s ease;
+
+	&::after {
+		content: "";
+		position: absolute;
+		inset: 0;
+		background: linear-gradient(100deg, transparent 30%, rgba(255, 255, 255, 0.7) 50%, transparent 70%);
+		transform: translateX(-120%);
+		animation: abbPromoShine 2.8s ease-in-out infinite 0.6s;
+	}
+
+	&:hover,
+	&:focus-visible {
+		transform: translateY(-1px);
+		box-shadow: 0 12px 26px -8px rgba(251, 191, 36, 1);
+
+		.abbPromo__buyArrow {
+			transform: translateX(3px);
+		}
+	}
+
+	&:focus-visible {
+		outline: 2px solid #fff;
+		outline-offset: 2px;
+	}
+}
+
+.abbPromo__buyArrow {
+	transition: transform 0.2s ease;
+}
+
+@keyframes abbPromoPulse {
+	50% {
+		box-shadow: 0 8px 30px -4px rgba(251, 191, 36, 0.95), 0 0 0 4px rgba(251, 191, 36, 0.18);
+	}
+}
+
+.abbPromo__links {
+	display: grid;
+	grid-template-columns: 1fr 1fr;
+	gap: 8px;
+	margin-top: 8px;
+}
+
+.abbPromo__links.is-single {
+	grid-template-columns: 1fr;
+}
+
+.abbPromo__link {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	gap: 6px;
+	padding: 9px 8px;
+	border-radius: 10px;
+	font-size: 12px;
+	font-weight: 700;
+	color: #fff !important;
+	text-decoration: none;
+	background: rgba(255, 255, 255, 0.08);
+	box-shadow: inset 0 0 0 1px rgba(167, 139, 250, 0.35);
+	transition: background 0.2s ease;
+
+	svg {
+		width: 14px;
+		height: 14px;
+		fill: currentColor;
+	}
+
+	&:hover,
+	&:focus-visible {
+		background: rgba(167, 139, 250, 0.25);
+	}
+
+	&:focus-visible {
+		outline: 2px solid $cyan;
+		outline-offset: 2px;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.abbPromo *,
+	.abbPromo *::before,
+	.abbPromo *::after {
+		animation: none !important;
+	}
+}
+
+// Per-card Live demo / Watch video.
+.abbPromo__card .abbPromo__links {
+	gap: 6px;
+	margin: 8px 0 0;
+}
+
+.abbPromo__card .abbPromo__link {
+	padding: 7px 6px;
+	border-radius: 8px;
+	font-size: 11.5px;
+
+	svg {
+		width: 12px;
+		height: 12px;
+	}
+}
+
+// Screen-reader-only context for the per-card links (wp-admin has this class; keep it safe anywhere).
+.abbPromo .screen-reader-text {
+	position: absolute !important;
+	width: 1px;
+	height: 1px;
+	padding: 0;
+	margin: -1px;
+	overflow: hidden;
+	clip: rect(0, 0, 0, 0);
+	white-space: nowrap;
+	border: 0;
+}

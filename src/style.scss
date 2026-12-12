@@ -1,0 +1,69 @@
+$primaryColor: #4527a4;
+
+// Dashicon: only inside the alert, so other dashicons on the page are left alone
+.wp-block-abb-alert-box .dashicons {
+	font-family: dashicons !important;
+}
+
+// Alert Box
+.wp-block-abb-alert-box {
+	transition: opacity .3s ease-in-out, transform 8s ease-in-out;
+	transform: translateY(0);
+	opacity: 1;
+
+	* {
+		box-sizing: border-box;
+	}
+
+	.abbAlertBox {
+		.alert {
+			max-width: 100%;
+			position: relative;
+			display: inline-flex;
+			align-items: center;
+
+			i.alertIcon {
+				margin-right: 10px;
+				font-style: inherit;
+			}
+
+			span.alertIcon {
+				line-height: 1;
+				display: inline-flex;
+				align-items: center;
+				justify-content: center;
+				margin-right: 10px;
+
+				svg {
+					fill: currentColor;
+					width: 100%;
+					height: 100%;
+					object-fit: contain;
+				}
+			}
+			
+
+			.alertMessage,
+			.alertMessage * {
+				display: inline;
+			}
+		}
+	}
+
+	&.transformHidden {
+		transform: translateY(-9999px);
+		opacity: 0;
+	}
+
+	.alertClose {
+		fill: currentColor;
+		width: 18px;
+		height: 18px;
+		position: absolute;
+		top: 8px;
+		right: 8px;
+		cursor: pointer;
+	}
+
+
+}

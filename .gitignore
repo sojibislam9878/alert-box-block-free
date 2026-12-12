@@ -1,0 +1,38 @@
+# Public repo of the FREE plugin: https://github.com/sojibislam9878/alert-box-block-free
+# Holds the human-readable source the readme links to. Never commit Pro code or secrets.
+
+# Dependencies and build output (rebuilt with `npm ci && npm run build`)
+node_modules
+/build
+bundled
+
+# Release zips and staging
+manual-deployment/
+zip/
+*.zip
+
+# Secrets: never commit
+.env
+.env.*
+freemius-config*.json
+
+# Freemius deploy tooling (Pro releases; reads the secret key) — not part of the free plugin
+gulpfile.js
+gulpfile.mjs
+
+# Old release copies and local notes
+old-tag/
+todo.txt
+pluginissue.md
+
+# Internal docs — for our use only, not needed to build or run the plugin
+WPORG-AUDIT.md
+WPORG-AUDIT-MASTER.md
+RELEASE.md
+
+# Pro screenshots (source images for the SVN assets of the Pro promo)
+.wordpress-org/
+
+# Editor / OS files
+.vscode/
+.DS_Store

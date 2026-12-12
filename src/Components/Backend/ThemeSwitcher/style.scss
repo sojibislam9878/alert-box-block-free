@@ -1,0 +1,26 @@
+/* ===============================
+   Theme Switcher (block toolbar)
+================================= */
+
+.bpl_theme_picker {
+  display: flex;
+  align-items: center;
+  gap: 0.2rem;
+
+  // theme button
+  &-btn {
+    position: relative;
+    &:hover {
+      color: unset !important;
+      background: #00000014;
+    }
+    &.active {
+      background: #146ef5;
+      color: #fff;
+      &:hover {
+        color: #fff !important;
+        background: #1262da;
+      }
+    }
+  }
+}
