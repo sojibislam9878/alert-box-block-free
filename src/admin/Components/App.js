@@ -9,6 +9,7 @@ import Layout from './Layout';
 import Welcome from './Welcome';
 import Blocks from './Blocks';
 import ProFeatures from './ProFeatures';
+import Settings from './Settings';
 import { pricingInfo, proProduct, featureCompareInfo } from '../utils/data';
 
 const App = (props) => (
@@ -29,6 +30,8 @@ const App = (props) => (
 				<Route path='pricing' element={<PricingBase pricingInfo={pricingInfo} options={{}} product={proProduct} />} />
 
 				<Route path='feature-comparison' element={<FeatureCompareBase {...props} {...featureCompareInfo} plans={['free', 'pro']} product={proProduct} />} />
+
+				<Route path='settings' element={<Settings {...props} />} />
 
 				<Route path='*' element={<Navigate to='/welcome' replace />} />
 			</Route>

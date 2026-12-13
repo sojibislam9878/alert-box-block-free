@@ -58,5 +58,14 @@ export const cssTypography = ( typography ) => {
 	if ( t.fontVariant && ! /^\d{3}i?$/.test( String( t.fontVariant ) ) ) {
 		t.fontVariant = 400;
 	}
+	// Alerts saved before 1.1.4 store font sizes as plain numbers (25, not "25px"). The text CSS adds
+	// the unit itself, but the icon size (Style.js) prints the value as is, and "width: 25" is
+	// ignored, so the icon grew to fill the alert. Give every bare number a px unit.
+	const px = ( v ) => ( 'number' === typeof v || ( 'string' === typeof v && /^\d*\.?\d+$/.test( v ) ) ? `${ v }px` : v );
+	if ( t.fontSize && 'object' === typeof t.fontSize ) {
+		t.fontSize = Object.fromEntries( Object.entries( t.fontSize ).map( ( [ k, v ] ) => [ k, px( v ) ] ) );
+	} else if ( undefined !== t.fontSize && null !== t.fontSize && '' !== t.fontSize ) {
+		t.fontSize = { desktop: px( t.fontSize ) };
+	}
 	return t;
 };

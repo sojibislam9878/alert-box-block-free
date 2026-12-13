@@ -10,7 +10,7 @@ const allDemosUrl = promoLinks.demo;
 
 
 export const dashboardInfo = (info) => {
-	const { version, nonce, adminUrl, pluginUrl = '' } = info;
+	const { version, nonce, adminUrl, pluginUrl = '', googleFonts = false } = info;
 
 	return {
     name: "Alert Box Block",
@@ -26,39 +26,40 @@ export const dashboardInfo = (info) => {
     displayOurPlugins: false,
     adminUrl,
     pluginUrl,
+    googleFonts,
     keywordsLabel: "Alert Types",
     keywords: ["Success", "Info", "Warning", "Error", "Minimal", "Dismissible"],
     gettingStarted: {
       tabs: [
         {
           key: "gutenberg",
-          label: "Gutenberg",
+          label: __("Gutenberg", "alert-box-block"),
           icon: gutenbergIcon,
           steps: [
-            { num: 1, title: "Open the Block Editor", body: "Edit any post or page where you want to show an alert or notice." },
-            { num: 2, title: "Insert the Alert Box", body: "Click <strong>+</strong> (Add block), search for <code>Alert Box</code>, and insert it." },
-            { num: 3, title: "Customize Inline", body: "Set your message, pick a theme, and tune colors from the sidebar — every change previews live." },
+            { num: 1, title: __("Open the Block Editor", "alert-box-block"), body: __("Edit any post or page where you want to show an alert or notice.", "alert-box-block") },
+            { num: 2, title: __("Insert the Alert Box", "alert-box-block"), body: __("Click <strong>+</strong> (Add block), search for <code>Alert Box</code>, and insert it.", "alert-box-block") },
+            { num: 3, title: __("Customize Inline", "alert-box-block"), body: __("Set your message, pick a theme, and tune colors from the sidebar — every change previews live.", "alert-box-block") },
           ],
         },
         {
           key: "shortcode",
-          label: "Shortcode",
+          label: __("Shortcode", "alert-box-block"),
           icon: shortcodeIcon,
           steps: [
-            { num: 1, title: "Create an Alert Box", body: "Go to <strong>Alert Box → Add New</strong> to build a reusable alert.", link: { url: `${adminUrl}post-new.php?post_type=alert-box-block`, label: "Add New" } },
-            { num: 2, title: "Configure & Publish", body: "Set your message, theme, and options, then <strong>Publish</strong>." },
-            { num: 3, title: "Copy the Shortcode", body: "Copy it from the bar above the block, or the <strong>Shortcode</strong> column in <strong>All Alert Boxes</strong> (e.g. <code>[alert_box id=\"123\"]</code>).", link: { url: `${adminUrl}edit.php?post_type=alert-box-block`, label: "All Alert Boxes" } },
-            { num: 4, title: "Paste Anywhere", body: "Drop the shortcode into any post, page, widget, or page builder layout." },
+            { num: 1, title: __("Create an Alert Box", "alert-box-block"), body: __("Go to <strong>Alert Box → Add New</strong> to build a reusable alert.", "alert-box-block"), link: { url: `${adminUrl}post-new.php?post_type=alert-box-block`, label: __("Add New", "alert-box-block") } },
+            { num: 2, title: __("Configure & Publish", "alert-box-block"), body: __("Set your message, theme, and options, then <strong>Publish</strong>.", "alert-box-block") },
+            { num: 3, title: __("Copy the Shortcode", "alert-box-block"), body: __("Copy it from the bar above the block, or the <strong>Shortcode</strong> column in <strong>All Alert Boxes</strong> (e.g. <code>[alert_box id=\"123\"]</code>).", "alert-box-block"), link: { url: `${adminUrl}edit.php?post_type=alert-box-block`, label: __("All Alert Boxes", "alert-box-block") } },
+            { num: 4, title: __("Paste Anywhere", "alert-box-block"), body: __("Drop the shortcode into any post, page, widget, or page builder layout.", "alert-box-block") },
           ],
         },
         {
           key: "themes",
-          label: "Themes & Styling",
+          label: __("Themes & Styling", "alert-box-block"),
           icon: customizeIcon,
           steps: [
-            { num: 1, title: "Pick a Theme", body: "Choose from built-in design themes to instantly restyle your alert with one click." },
-            { num: 2, title: "Adjust the Design", body: "Fine-tune the icon, colors, typography, borders, and spacing to match your brand." },
-            { num: 3, title: "Make It Dismissible", body: "Turn on <strong>Alert Dismissible?</strong> so visitors can close the alert." },
+            { num: 1, title: __("Pick a Theme", "alert-box-block"), body: __("Choose from built-in design themes to instantly restyle your alert with one click.", "alert-box-block") },
+            { num: 2, title: __("Adjust the Design", "alert-box-block"), body: __("Fine-tune the icon, colors, typography, borders, and spacing to match your brand.", "alert-box-block") },
+            { num: 3, title: __("Make It Dismissible", "alert-box-block"), body: __("Turn on <strong>Alert Dismissible?</strong> so visitors can close the alert.", "alert-box-block") },
           ],
         },
       ],
@@ -84,6 +85,21 @@ export const dashboardInfo = (info) => {
     changelogsLimit: 5,
     changelogsReadMoreLabel: "View Full Changelog",
     changelogs: [
+      {
+        version: "2.2.2 - 13 December 26",
+        type: "update",
+        list: [
+          "Added: Settings tab with an \"Allow Google Fonts\" switch. Google fonts load only when it is on; sites that already use a Google font in an alert have it turned on automatically, so nothing changes for them",
+          "Fixed: inline code, strikethrough, highlight, subscript, superscript, keyboard text and inline images in alert messages now show on the live site",
+          "Fixed: editor and dashboard styles no longer affect other plugins or the editor layout",
+          "Fixed: Reset on the padding control restores the same padding as a new alert",
+          "Fixed: icons in alerts made with 1.1.3 or earlier that use a custom font size no longer grow to fill the alert",
+          "Fixed: the icon keeps its size next to a long message instead of shrinking on small screens",
+          "Fixed: the old Tools → Alert Box Block address opens Help & Demos again on WordPress 7.2 and later",
+          "Security: custom SVG icons can no longer carry page-wide CSS",
+          "Improved: dashboard navigation and Getting Started steps can be translated",
+        ],
+      },
       {
         version: "2.2.1 - 10 December 26",
         type: "fix",

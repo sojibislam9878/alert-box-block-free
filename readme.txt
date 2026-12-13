@@ -4,7 +4,7 @@ Donate link: https://www.buymeacoffee.com/abuhayat
 Tags: block, alert, alert box, alert box block, Gutenberg block
 Requires at least: 6.5
 Tested up to: 7.2
-Stable tag: 2.2.1
+Stable tag: 2.2.2
 Requires PHP: 7.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
@@ -98,6 +98,9 @@ Enjoying the plugin? Leave us a review. Your feedback means a lot!
 1. Download and upload the **Alert Box Block** plugin to the **`/wp-content/plugins/`** directory
 2. Activate the plugin through the Plugins menu in WordPress
 
+= From the source code: =
+The full source code is on GitHub. To build and install the plugin from it, see **Source code** below.
+
 
 == Frequently Asked Questions ==
 
@@ -139,33 +142,42 @@ You can post your questions on the [support forum here](https://wordpress.org/su
 
 == Source code ==
 
-The JavaScript and CSS in the plugin's `build` folder are compiled. The full human-readable source code (the `src` folder, `package.json`, `package-lock.json`, `webpack.config.js` and the build helpers) is public on GitHub: https://github.com/sojibislam9878/alert-box-block-free (this release is tag v2.2.1).
+To keep the download small, the plugin ships only the compiled JavaScript and CSS (the `build` folder). The full human-readable source code is public on GitHub:
 
-Some editor controls and dashboard components come from bpl-tools, our shared open-source library: https://github.com/bPlugins/bpl-tools (this release was built from tag v2.3.0, commit ea94a1f9dfd0280557a178f4ee613d663de06062).
+* **Plugin source:** https://github.com/sojibislam9878/alert-box-block-free (every release has a tag; this release is `v2.2.2`). It holds the PHP files, the `src` folder (block, editor and dashboard code and styles), `package.json`, `package-lock.json`, `webpack.config.js` and the build helpers in `bin` and `build-tools`.
+* **bpl-tools**, our shared open-source library for some editor controls and dashboard components: https://github.com/bPlugins/bpl-tools.git (this release was built from tag `v2.3.0`, commit ea94a1f9dfd0280557a178f4ee613d663de06062).
 
-To build the plugin yourself (Node.js 18 or newer):
+= Build and install from source =
 
-1. In one folder, for example `wp-content/plugins`, clone both repositories side by side. The plugin folder must be named `alert-box-block`:
-   `git clone --branch v2.2.1 https://github.com/sojibislam9878/alert-box-block-free.git alert-box-block`
-   `git clone https://github.com/bPlugins/bpl-tools.git`
-   `git -C bpl-tools checkout v2.3.0`
-2. In the `alert-box-block` folder, run `npm ci` and then `npm run build`.
+You need Git, Node.js 18 or newer (with npm) and a WordPress site.
 
-The build is written to the `build` folder. bpl-tools needs no install of its own; it uses the packages installed in `alert-box-block`.
+1. Open your site's `wp-content/plugins` folder (or any working folder) and clone both repositories side by side. The plugin folder must be named `alert-box-block`:
+   `git clone --branch v2.2.2 https://github.com/sojibislam9878/alert-box-block-free.git alert-box-block`
+   `git clone --branch v2.3.0 https://github.com/bPlugins/bpl-tools.git`
+2. Install the packages and build:
+   `cd alert-box-block`
+   `npm ci`
+   `npm run build`
+   The compiled files are written to the `build` folder. bpl-tools needs no install of its own; it uses the packages installed in `alert-box-block`.
+3. Install it in WordPress:
+   * If you built inside `wp-content/plugins`, go to **Plugins** in your dashboard and activate **Alert Box Block**.
+   * If you built somewhere else, run `npm run plugin-zip`. It creates `manual-deployment/alert-box-block.zip`; upload that file under **Plugins → Add New → Upload Plugin** and activate it.
+
+To work on the code, run `npm run start` instead of `npm run build`: it rebuilds the plugin every time you save a file.
 
 = Third-party libraries =
 
 * Font Awesome Free 7.3.1 (icon font, only for alerts made before 1.1.4; the default alert icons are Font Awesome Free 7.3.1 SVGs): icons CC BY 4.0, fonts SIL OFL 1.1, code MIT. https://fontawesome.com/license/free
 * Icon library: SVG icon data from Font Awesome Free (CC BY 4.0), Bootstrap Icons (MIT) and Lucide (ISC), as included in bpl-tools v2.3.0. No icon fonts or scripts from these sets are loaded.
-* React Router 7.18.7 (MIT) and Immer 11.2.14 (MIT), compiled into the dashboard script.
+* React Router 7.18.7 (MIT), compiled into the dashboard script, and Immer 11.2.14 (MIT), compiled into the block editor script.
 * bpl-tools (GPL-2.0), see above.
 
 == External services ==
 
-By default this plugin does not contact any external service on the front end of your site. The only exception is a Google font you choose yourself (see Google Fonts below). In the WordPress admin area and the block editor nothing is loaded from another site unless a user clicks a link.
+By default this plugin does not contact any external service, on the front end or in the admin area. The only exception is Google Fonts, controlled by the "Allow Google Fonts" setting (see below, including when it is turned on automatically). Apart from that, nothing is loaded from another site unless a user clicks a link.
 
 **Google Fonts (fonts.googleapis.com, fonts.gstatic.com)**
-Used only if you pick a Google font in an alert's **Typography** settings. The font is then loaded from Google by the visitor's browser (and by the editor) wherever that alert is shown, so Google receives the visitor's IP address and browser details. If you keep the default font, nothing is loaded from Google.
+Off on new sites. It is used only while **Allow Google Fonts** is on (**Alert Box → Help & Demos → Settings**), and only for an alert whose **Typography** uses a Google font. That font is then loaded from Google by the visitor's browser (and by the block editor) wherever the alert is shown, so Google receives the visitor's IP address and browser details. With the default font nothing is loaded from Google. While the setting is off, nothing is loaded from Google either, and an alert set to a Google font uses that font only if it is already installed on the visitor's device (otherwise the font's style, for example sans-serif). The first time version 2.2.2 or later runs on a site where this setting has never been saved, it checks the site's alerts once: if an alert already uses a Google font (for example after updating from 2.2.1 or earlier, after deleting and reinstalling the plugin, after switching from Alert Box Block Pro, or after importing content), the setting is turned on so those alerts keep their look. Otherwise it stays off until an administrator turns it on. An administrator can turn it off at any time.
 Terms of service: https://developers.google.com/terms — Privacy policy: https://policies.google.com/privacy
 
 **Freemius checkout (checkout.freemius.com)**
@@ -174,20 +186,31 @@ Terms of service: https://freemius.com/terms/ — Privacy policy: https://freemi
 
 == Upgrade Notice ==
 
+= 2.2.2 =
+Google fonts in alerts now load only when "Allow Google Fonts" is on (Alert Box → Help & Demos → Settings). It is turned on for you if an alert already uses a Google font. Formatted text in alert messages now shows on the live site.
+
 = 2.2.1 =
 The dashboard no longer contacts the bPlugins API or frames demo pages; the Our Plugins page and the Black Friday deal page and banner are removed. Security and compatibility fixes.
 
 = 2.2.0 =
 Alert Box Block is now fully free. Pro blocks and Pro themes now come only with the separate Alert Box Block Pro plugin; alerts saved with a Pro theme are shown with the basic layout.
 
-= 2.1.1 =
-Adds a Black Friday deal page with live sale prices; the offer runs until 7 December 2026.
-
 = 2.1.0 =
 Adds a shortcode generator, a block manager and five new Pro blocks. The dashboard moved to Alert Box Block → Help & Demos.
 
 
 == Changelog ==
+
+= 2.2.2 - 13 December 2026 =
+* Added: Settings tab under Alert Box → Help & Demos with an "Allow Google Fonts" switch. Google fonts chosen in an alert's Typography load only while it is on. New sites start with it off; sites that already have an alert with a Google font get it turned on once, so nothing changes for them.
+* Fixed: Inline code, strikethrough, highlight, subscript, superscript, keyboard text and inline images in alert messages were removed on the live site (they showed only in the editor). They now show everywhere.
+* Fixed: The block's editor and dashboard styles no longer affect other plugins or the editor layout.
+* Fixed: Reset on the padding control restores the same padding as a new alert.
+* Fixed: Icons in alerts made with version 1.1.3 or earlier that use a custom font size no longer grow to fill the alert.
+* Fixed: An alert's icon keeps its size next to a long message instead of shrinking on small screens.
+* Fixed: The old Tools → Alert Box Block address opens Help & Demos again on WordPress 7.2 and later.
+* Security: Custom SVG icons can no longer carry style rules that affect the rest of the page.
+* Improved: The dashboard navigation and Getting Started steps can be translated.
 
 = 2.2.1 - 10 December 2026 =
 * Changed: The Pricing and Feature Comparison pages show plan details bundled with the plugin; they no longer contact the bPlugins API, and Buy buttons open the Freemius checkout in a new tab instead of loading its script.

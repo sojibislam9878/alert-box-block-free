@@ -9,6 +9,10 @@ if ( ! class_exists( 'AlertBoxBlock_Menu' ) ) {
 		public function __construct() {
 			add_action( 'admin_menu', [ $this, 'adminMenu' ] );
 			add_action( 'admin_init', [ $this, 'redirectLegacyPage' ] );
+			// The old page is no longer registered, so core rejects it before admin_init:
+			// WordPress 7.2+ with a 404 (wp_admin_page_not_found), older versions with a 403.
+			add_action( 'wp_admin_page_not_found', [ $this, 'redirectLegacyPage' ] );
+			add_action( 'admin_page_access_denied', [ $this, 'redirectLegacyPage' ] );
 			add_action( 'admin_enqueue_scripts', [ $this, 'adminEnqueueScripts' ] );
 		}
 
@@ -43,7 +47,8 @@ if ( ! class_exists( 'AlertBoxBlock_Menu' ) ) {
 					'version'   => ALERTBOXBLOCK_VERSION,
 					'nonce'     => wp_create_nonce( 'alertboxblock_create_page' ),
 					'adminUrl'  => admin_url(),
-					'pluginUrl' => ALERTBOXBLOCK_DIR_URL,
+					'pluginUrl'   => ALERTBOXBLOCK_DIR_URL,
+					'googleFonts' => AlertBoxBlock_GoogleFonts::enabled(),
 				] ) ); ?>'
 			></div>
 			<?php

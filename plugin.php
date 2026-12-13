@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Alert Box Block
  * Description: Provide contextual feedback messages with alert box block
- * Version: 2.2.1
+ * Version: 2.2.2
  * Author: bPlugins
  * Author URI: https://profiles.wordpress.org/bplugins/
  * License: GPLv2 or later
@@ -24,13 +24,20 @@ if ( ! defined( 'ABSPATH' ) ) { exit; }
 // plugin's activation and switch off the "other version", which is Pro.
 add_action( 'plugins_loaded', 'alertboxblock_free_load', 0 );
 
+// Removes the plugin's only stored setting when the plugin is deleted.
+register_uninstall_hook( __FILE__, 'alertboxblock_free_uninstall' );
+
+function alertboxblock_free_uninstall() {
+	delete_option( 'alertboxblock_google_fonts' );
+}
+
 function alertboxblock_free_load() {
 	// Pro is loaded: alertboxblock_fs() and ABB_DIR_PATH are defined only by Pro.
 	if ( function_exists( 'alertboxblock_fs' ) || defined( 'ABB_DIR_PATH' ) ) {
 		return;
 	}
 
-	define( 'ALERTBOXBLOCK_VERSION', '2.2.1' );
+	define( 'ALERTBOXBLOCK_VERSION', '2.2.2' );
 	define( 'ALERTBOXBLOCK_DIR_URL', plugin_dir_url( __FILE__ ) );
 	define( 'ALERTBOXBLOCK_DIR_PATH', plugin_dir_path( __FILE__ ) );
 
@@ -121,7 +128,8 @@ function alertboxblock_free_load() {
 				wp_add_inline_script(
 					'abb-alert-box-editor-script',
 					'window.alertboxblockEditor = ' . wp_json_encode( [
-						'pricingUrl' => current_user_can( 'manage_options' ) ? alertboxblock_free_dashboard_url( 'pricing' ) : 'https://checkout.freemius.com/product/21427/plan/35743/?billing_cycle=lifetime',
+						'googleFonts' => AlertBoxBlock_GoogleFonts::scriptData(),
+					'pricingUrl'  => current_user_can( 'manage_options' ) ? alertboxblock_free_dashboard_url( 'pricing' ) : 'https://checkout.freemius.com/product/21427/plan/35743/?billing_cycle=lifetime',
 					] ) . ';',
 					'before'
 				);
@@ -181,9 +189,11 @@ function alertboxblock_free_load() {
 	require_once ALERTBOXBLOCK_DIR_PATH . 'includes/CustomColumn.php';
 	require_once ALERTBOXBLOCK_DIR_PATH . 'includes/Enqueue.php';
 	require_once ALERTBOXBLOCK_DIR_PATH . 'includes/Menu.php';
+	require_once ALERTBOXBLOCK_DIR_PATH . 'includes/GoogleFonts.php';
 
 	new AlertBoxBlock_PostType();
 	new AlertBoxBlock_ShortCode();
 	new AlertBoxBlock_CustomColumn();
 	new AlertBoxBlock_Enqueue();
+	new AlertBoxBlock_GoogleFonts();
 }

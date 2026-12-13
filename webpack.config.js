@@ -86,6 +86,68 @@ class StripSelectors {
 	}
 }
 
+// wordpress.org: CSS must not style things outside the plugin. The shared bpl-tools
+// stylesheets add global, unprefixed rules. At build time:
+// - the spacing helpers (.mt10, .gap5 …) are scoped to our own UI: .alertboxblock-ui (the block
+//   sidebar, see Settings.js) plus the popovers and modals our controls open outside it (bpl-tools
+//   dropdowns, the icon library, the "More in Pro" gallery), or #abbDashboard (Help & Demos page);
+// - .dashboardBlocks (Blocks page) and .isFeatured (Pricing page) are scoped to #abbDashboard;
+// - rules that change the whole block editor layout are dropped.
+const UTILITY_SELECTOR = /^\.(gap|mt|mb|ml|mr)\d+$/;
+const EDITOR_WIDE_SELECTOR = /^(\.edit-post-visual-editor \.editor-styles-wrapper|\.block-editor-block-list__block\[data-align=["']?full["']?\]|\.wp-block\[data-align=["']?full["']?\]|\.components-button\.has-icon \.dashicon)$/;
+const EDITOR_SCOPE = ':is(.alertboxblock-ui,.bPlDropdownPopover,.bPlIconLibraryModal,.abbProGalleryModal)';
+class ScopeSharedCSS {
+	apply(compiler) {
+		const { Compilation, sources } = compiler.webpack;
+		const postcss = require('postcss');
+		compiler.hooks.thisCompilation.tap('ScopeSharedCSS', (compilation) => {
+			compilation.hooks.processAssets.tap({ name: 'ScopeSharedCSS', stage: Compilation.PROCESS_ASSETS_STAGE_OPTIMIZE_SIZE + 2 }, (assets) => {
+				for (const name of Object.keys(assets)) {
+					if (!name.endsWith('.css')) {
+						continue;
+					}
+					const scope = name.startsWith('admin-dashboard') ? '#abbDashboard' : EDITOR_SCOPE;
+					const root = postcss.parse(assets[name].source().toString());
+					let changed = false;
+					root.walkRules((rule) => {
+						if (rule.parent && rule.parent.type === 'atrule' && /keyframes/i.test(rule.parent.name)) {
+							return;
+						}
+						const next = rule.selectors
+							.filter((s) => !EDITOR_WIDE_SELECTOR.test(s.trim()))
+							.map((s) => {
+								const sel = s.trim();
+								if (UTILITY_SELECTOR.test(sel)) {
+									return `${scope} ${sel}`;
+								}
+								if (sel.startsWith('.dashboardBlocks') || sel.startsWith('.isFeatured')) {
+									return `#abbDashboard ${sel}`;
+								}
+								return s;
+							});
+						if (next.join() !== rule.selectors.join()) {
+							changed = true;
+							if (!next.length) {
+								rule.remove();
+							} else {
+								rule.selectors = next;
+							}
+						}
+					});
+					root.walkAtRules((at) => {
+						if (at.nodes && !at.nodes.length) {
+							at.remove();
+						}
+					});
+					if (changed) {
+						compilation.updateAsset(name, new sources.RawSource(root.toString()));
+					}
+				}
+			});
+		});
+	}
+}
+
 // wordpress.org: every PHP file needs the ABSPATH guard. wp-scripts writes the
 // *.asset.php files as "<?php return array(...);" without one; add it once they
 // exist (they are emitted at the ANALYSE stage, so run at REPORT, later).
@@ -124,6 +186,7 @@ module.exports = {
     new ESLintPlugin(),
     new StripRemoteFontImports(),
     new StripSelectors(),
+    new ScopeSharedCSS(),
     new GuardAssetPhp(),
   ],
   // Files imported from ../bpl-tools resolve their packages from this plugin's

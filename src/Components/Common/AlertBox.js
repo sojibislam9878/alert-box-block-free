@@ -1,4 +1,4 @@
-import { sanitizeHTML, sanitizeSVG } from '../../../../bpl-tools/utils/common';
+import { sanitizeMessage, sanitizeIcon } from '../../utils/sanitize';
 
 import { prefix } from '../../utils/data';
 
@@ -8,14 +8,14 @@ const AlertBox = ({ attributes, alertEl }) => {
 	return <div className={prefix}>
 		<div className='alert'>
 			{icon?.svg ?
-				<span className='alertIcon' dangerouslySetInnerHTML={{ __html: sanitizeSVG(icon.svg) }} /> : (
+				<span className='alertIcon' dangerouslySetInnerHTML={{ __html: sanitizeIcon(icon.svg) }} /> : (
 					icon?.class ?
 						<i className={`alertIcon ${icon?.class}`} /> :
 						null
 				)
 			}
 
-			{message && <span className='alertMessage' dangerouslySetInnerHTML={{ __html: sanitizeHTML(message) }} />}
+			{message && <span className='alertMessage' dangerouslySetInnerHTML={{ __html: sanitizeMessage(message) }} />}
 
 			{isDismiss && <svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 640 640' className='alertClose' onClick={(e) => {
 				e.preventDefault();

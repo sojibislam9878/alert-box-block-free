@@ -9,6 +9,7 @@ bundled
 # Release zips and staging
 manual-deployment/
 zip/
+ci/
 *.zip
 
 # Secrets: never commit

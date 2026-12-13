@@ -1,11 +1,15 @@
 /**
  * One command for a release zip: every check, a clean build, then the zip.
  *
- *   1. Version check     plugin.php / readme.txt agree (bin/check-version.js)
+ *   1. Version check     plugin.php / readme.txt agree (bin/check-version.js), and the
+ *                        source is committed and tagged v<version>: the readme tells
+ *                        reviewers that tag rebuilds this zip. ALLOW_DIRTY=1 skips the
+ *                        git part for a local test zip (never upload that one).
  *   2. JS lint           eslint src
  *   3. PHP syntax        php -l on every shipped PHP file
  *   4. Clean build       build/ is deleted, then wp-scripts build
  *   5. Build check       required files present, no Google Fonts @import in CSS,
+ *                        no unscoped shared CSS (.mt10, editor-wide rules),
  *                        no images loaded from a bPlugins server (public/images)
  *   6. Zip               bin/plugin-zip.js --out zip: secrets and Pro / licence
  *                        code audit, then <root>/zip/alert-box-block.zip
@@ -49,6 +53,30 @@ fs.rmSync( path.join( ROOT, OUT_DIR, 'alert-box-block.zip' ), { force: true } );
 // ── 1. Version ──────────────────────────────────────────────────────────────
 step( 1, 'Version check' );
 run( process.execPath, [ path.join( __dirname, 'check-version.js' ) ], 'Version check' );
+
+// wordpress.org: the readme names a public git tag as the source of this release, so the zip
+// must be built from exactly that commit.
+{
+	const version = ( fs.readFileSync( path.join( ROOT, 'plugin.php' ), 'utf8' ).match( /^\s*\*\s*Version:\s*(\S+)/m ) || [] )[ 1 ];
+	const git = ( args ) => spawnSync( 'git', args, { cwd: ROOT, encoding: 'utf8' } );
+	const dirty = git( [ 'status', '--porcelain', '--', 'src', 'build-tools', 'bin', 'includes', 'public', 'plugin.php', 'index.php', 'readme.txt', 'webpack.config.js', 'package.json', 'package-lock.json' ] ).stdout.trim();
+	const tags = git( [ 'tag', '--points-at', 'HEAD' ] ).stdout.split( /\s+/ ).filter( Boolean );
+	const problems = [];
+	if ( dirty ) {
+		problems.push( `uncommitted changes:\n    ${ dirty.split( '\n' ).join( '\n    ' ) }` );
+	}
+	if ( ! tags.includes( `v${ version }` ) ) {
+		problems.push( `HEAD is not tagged v${ version } (tags here: ${ tags.join( ', ' ) || 'none' })` );
+	}
+	if ( problems.length && '1' !== process.env.ALLOW_DIRTY ) {
+		fail( `The zip must be built from the committed, tagged source:\n  - ${ problems.join( '\n  - ' ) }\n  Commit, tag v${ version }, then run again. For a local test zip only: ALLOW_DIRTY=1 npm run zip` );
+	}
+	if ( problems.length ) {
+		console.warn( `⚠ ALLOW_DIRTY=1: ${ problems.join( '; ' ) }. This zip is for testing only; do not upload it.` );
+	} else {
+		console.log( `✓ Source committed and tagged v${ version }.` );
+	}
+}
 
 // ── 2. JS lint ──────────────────────────────────────────────────────────────
 step( 2, 'JS lint' );
@@ -158,6 +186,17 @@ for ( const e of fs.readdirSync( BUILD, { withFileTypes: true, recursive: true }
 			problems.push( `${ rel }: has rules for all admin notices (${ [ ...new Set( hides ) ].join( ', ' ) })` );
 		}
 	}
+	// Shared bpl-tools CSS must stay scoped to the plugin's own UI (see ScopeSharedCSS in
+	// webpack.config.js): no bare spacing helpers and no rules for the whole block editor.
+	if ( e.name.endsWith( '.css' ) ) {
+		const leaks = [];
+		require( 'postcss' ).parse( fs.readFileSync( p, 'utf8' ) ).walkRules( ( rule ) => {
+			rule.selectors.filter( ( s ) => /^\.(gap|mt|mb|ml|mr)\d+$|^\.isFeatured\b|^\.dashboardBlocks\b|^\.edit-post-visual-editor \.editor-styles-wrapper$|^(\.block-editor-block-list__block|\.wp-block)\[data-align=["']?full["']?\]$|^\.components-button\.has-icon \.dashicon$/.test( s.trim() ) ).forEach( ( s ) => leaks.push( s.trim() ) );
+		} );
+		if ( leaks.length ) {
+			problems.push( `${ rel }: unscoped shared CSS (${ [ ...new Set( leaks ) ].slice( 0, 5 ).join( ', ' ) })` );
+		}
+	}
 	// Every translatable string needs the text domain (see
 	// build-tools/add-text-domain-loader.js). In the minified build a call
 	// without one reads (0,x.__)("Text").
@@ -176,7 +215,7 @@ for ( const e of fs.readdirSync( BUILD, { withFileTypes: true, recursive: true }
 if ( problems.length ) {
 	fail( `Build check failed:\n  - ${ problems.join( '\n  - ' ) }` );
 }
-console.log( '✓ Build complete, images bundled, no remote font imports, no Pro-lock CSS, admin notices not hidden, every string has the text domain, no isPremium branches.' );
+console.log( '✓ Build complete, images bundled, no remote font imports, no Pro-lock CSS, no unscoped shared CSS, admin notices not hidden, every string has the text domain, no isPremium branches.' );
 
 // ── 6. Zip ──────────────────────────────────────────────────────────────────
 step( 6, 'Zip' );

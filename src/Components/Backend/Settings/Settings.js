@@ -63,6 +63,9 @@ const Settings = ({ attributes, setAttributes }) => {
   return (
     <>
       <InspectorControls>
+        {/* Scope for the shared bpl-tools spacing classes (.mt10 …): the build prefixes them with
+            .alertboxblock-ui so they never style other plugins (see ScopeSharedCSS in webpack.config.js). */}
+        <div className="alertboxblock-ui">
         <div className="bPlInspectorInfo">
           <BBlocksAds />
         </div>
@@ -156,7 +159,7 @@ const Settings = ({ attributes, setAttributes }) => {
             label={__("Padding:", "alert-box-block")}
             value={padding}
             onChange={(val) => setAttributes({ padding: val })}
-            defaults={{ vertical: "15px", horizontal: "30px" }}
+            defaults={{ vertical: "15px", horizontal: "15px" }}
           />
 
           <BorderControl
@@ -174,6 +177,7 @@ const Settings = ({ attributes, setAttributes }) => {
         </PanelBody>
 
         <ProCard />
+        </div>
       </InspectorControls>
 
       <BlockControls>

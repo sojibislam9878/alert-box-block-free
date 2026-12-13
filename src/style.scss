@@ -23,11 +23,13 @@ $primaryColor: #4527a4;
 			align-items: center;
 
 			i.alertIcon {
+				flex-shrink: 0; // a long message wraps instead of squeezing the icon
 				margin-right: 10px;
 				font-style: inherit;
 			}
 
 			span.alertIcon {
+				flex-shrink: 0;
 				line-height: 1;
 				display: inline-flex;
 				align-items: center;

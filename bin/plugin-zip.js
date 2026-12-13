@@ -49,6 +49,7 @@ const ROOT_EXCLUDE = new Set( [
 	'pcp-report',
 	'manual-deployment',
 	'zip',
+	'ci', // CI staging (.github/workflows/wporg.yml)
 	'gulpfile.js',
 	'gulpfile.mjs',
 	'todo.txt',
@@ -59,6 +60,7 @@ const ROOT_EXCLUDE = new Set( [
 	'package.json',
 	'package-lock.json',
 	'webpack.config.js',
+	'phpcs.xml.dist', // CI only (.github/workflows/wporg.yml)
 ] );
 
 // Excluded at any depth.

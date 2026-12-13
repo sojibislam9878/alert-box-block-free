@@ -4,7 +4,7 @@ import { RichText, useBlockProps } from '@wordpress/block-editor';
 import { Tooltip } from '@wordpress/components';
 
 import { tabController } from '../../../../bpl-tools/utils/functions';
-import { sanitizeSVG } from '../../../../bpl-tools/utils/common';
+import { sanitizeIcon } from '../../utils/sanitize';
 
 import Settings from './Settings/Settings';
 import Style from '../Common/Style';
@@ -33,7 +33,7 @@ const Edit = props => {
 						{icon?.svg ? (
 							<span
 								className="alertIcon"
-								dangerouslySetInnerHTML={{ __html: sanitizeSVG(icon.svg) }}
+								dangerouslySetInnerHTML={{ __html: sanitizeIcon(icon.svg) }}
 							/>
 						) : icon?.class ? (
 							<i className={`alertIcon ${icon?.class}`} />

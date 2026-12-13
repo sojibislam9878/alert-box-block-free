@@ -1,0 +1,35 @@
+<?xml version="1.0"?>
+<ruleset name="Alert Box Block">
+	<description>The checks the WordPress.org review team cares about: security, i18n, prefixes and PHP 7.1+ compatibility. Run in CI (.github/workflows/wporg.yml); not shipped.</description>
+
+	<file>plugin.php</file>
+	<file>index.php</file>
+	<file>includes</file>
+	<file>src/render.php</file>
+	<exclude-pattern>includes/fs-lite.php</exclude-pattern>
+
+	<arg name="extensions" value="php"/>
+	<arg value="sp"/>
+
+	<config name="testVersion" value="7.1-"/>
+	<config name="minimum_wp_version" value="6.5"/>
+
+	<rule ref="PHPCompatibilityWP"/>
+	<rule ref="WordPress.Security"/>
+	<rule ref="WordPress.DB.PreparedSQL"/>
+	<rule ref="WordPress.WP.I18n">
+		<properties>
+			<property name="text_domain" type="array">
+				<element value="alert-box-block"/>
+			</property>
+		</properties>
+	</rule>
+	<rule ref="WordPress.NamingConventions.PrefixAllGlobals">
+		<properties>
+			<property name="prefixes" type="array">
+				<element value="alertboxblock"/>
+				<element value="AlertBoxBlock"/>
+			</property>
+		</properties>
+	</rule>
+</ruleset>

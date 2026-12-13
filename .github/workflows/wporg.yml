@@ -1,0 +1,54 @@
+# WordPress.org checks on every push and pull request: PHPCS (security, i18n, prefixes,
+# PHP 7.1+) and the official Plugin Check on the same files the release zip ships.
+# Not shipped (dotfolder).
+name: WordPress.org checks
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      # The plugin builds with bpl-tools checked out next to it (see "Source code" in readme.txt).
+      - uses: actions/checkout@v4
+        with:
+          path: alert-box-block
+
+      - uses: actions/checkout@v4
+        with:
+          repository: bPlugins/bpl-tools
+          ref: v2.3.0
+          path: bpl-tools
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+          cache-dependency-path: alert-box-block/package-lock.json
+
+      - name: Build and stage the release files
+        working-directory: alert-box-block
+        run: |
+          npm ci
+          npm run build
+          node bin/plugin-zip.js --out ci
+          mkdir -p ../dist && unzip -q ci/alert-box-block.zip -d ../dist
+
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.2'
+          tools: composer
+
+      - name: PHPCS
+        working-directory: alert-box-block
+        run: |
+          composer global config allow-plugins.dealerdirect/phpcodesniffer-composer-installer true
+          composer global require --no-interaction wp-coding-standards/wpcs:^3 phpcompatibility/phpcompatibility-wp:^2 dealerdirect/phpcodesniffer-composer-installer
+          "$(composer global config bin-dir --absolute)/phpcs"
+
+      - name: Plugin Check
+        uses: wordpress/plugin-check-action@v1
+        with:
+          build-dir: dist/alert-box-block
